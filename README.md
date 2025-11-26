@@ -47,12 +47,6 @@ This agent fetches fresh listings, calculates investment metrics, generates an A
 
 ---
 
-## 📂 Suggested Repo Structure
-```text
-/workflows/real_estate_agent.json  
-/README.md
-```
-
 📝 Setup
 
 1.Add RapidAPI key (Zillow)
@@ -95,6 +89,12 @@ The workflow produces:
 
 ## ❓ Why I Built This
 To automate property analysis so users don’t have to manually compare ROI, Cap Rate, and cash-flow across multiple listings.
+
+---
+
+## 📄 License
+
+MIT
 
 
 
