@@ -1,0 +1,786 @@
+{
+  "name": "Real Estate Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d27f9417-4692-4093-a933-763f068dd652",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "c01b9056-4580-439b-8e2c-04a40f4cd207",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c3c402a5-989c-4bdb-b70b-94c58d31f45d",
+              "name": "location",
+              "value": "somerset, nj ",
+              "type": "string"
+            },
+            {
+              "id": "f7bc1e8e-4e05-4a33-8cf3-f48d67977b4e",
+              "name": "status",
+              "value": "forSale",
+              "type": "string"
+            },
+            {
+              "id": "a3835dc3-a806-4387-b390-49879f8b4901",
+              "name": "price_min",
+              "value": "300000",
+              "type": "string"
+            },
+            {
+              "id": "7135ffeb-3c34-4f3a-97ef-843cfde7ec65",
+              "name": "price_max",
+              "value": "700000",
+              "type": "string"
+            },
+            {
+              "id": "6d403344-c28a-4a7b-89e1-e4fc290e1528",
+              "name": "beds_min",
+              "value": "2",
+              "type": "string"
+            },
+            {
+              "id": "c1b3075e-2e21-4edd-94f2-e8bd294c4660",
+              "name": "baths_min",
+              "value": "2",
+              "type": "string"
+            },
+            {
+              "id": "5a9c1f47-fefc-48f7-a166-e505cfd6c410",
+              "name": "sortSelection",
+              "value": "pricea",
+              "type": "string"
+            },
+            {
+              "id": "86761fc0-18bb-44c0-9b09-46f97b11e4d6",
+              "name": "isMultiFamily",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "324f8a52-e21f-4a26-be65-b73deb5cd16e",
+      "name": "Preferences "
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c66f9aae-77e7-4f23-a6e7-b4d76fecf098",
+              "name": "address",
+              "value": "={{ $json.streetAddress }} {{ $json.city }} {{ $json.state }} {{ $json.zipcode }} {{ $json.country }}",
+              "type": "string"
+            },
+            {
+              "id": "cac3ecf0-7192-4e70-8eda-eba1737df302",
+              "name": "homeStatus",
+              "value": "={{ $json.homeStatus }}",
+              "type": "string"
+            },
+            {
+              "id": "d6932f7b-620d-448c-b06f-cc25504fdbe9",
+              "name": "homeType",
+              "value": "={{ $json.homeType }}",
+              "type": "string"
+            },
+            {
+              "id": "633357f8-85d7-4acd-bccc-bae5c1b54dab",
+              "name": "size",
+              "value": "={{ $json.lotAreaValue }} {{ $json.lotAreaUnit }}",
+              "type": "string"
+            },
+            {
+              "id": "b94f948e-d570-469e-b53c-aa579737c994",
+              "name": "price",
+              "value": "={{ $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "19fd5dcd-6558-4725-89a0-4d9e947292a1",
+              "name": "taxAssessedValue",
+              "value": "={{ $json.taxAssessedValue }}",
+              "type": "number"
+            },
+            {
+              "id": "314b7697-d660-4bc3-a03c-e3e088561adc",
+              "name": "zestimate",
+              "value": "={{ $json.zestimate }}",
+              "type": "number"
+            },
+            {
+              "id": "4fc99b26-ab02-4ce7-a67c-df7f53102873",
+              "name": "rentZestimate",
+              "value": "={{ $json.rentZestimate }}",
+              "type": "number"
+            },
+            {
+              "id": "0b9bf196-a3e5-4a8f-b125-6242bf110227",
+              "name": "priceReduction",
+              "value": "={{ $json.priceReduction }}",
+              "type": "string"
+            },
+            {
+              "id": "11676796-0a91-4770-a1e8-5fac1ae4e4d6",
+              "name": "bathrooms",
+              "value": "={{ $json.bathrooms }}",
+              "type": "number"
+            },
+            {
+              "id": "4a0a0186-f859-4ee1-8a02-cfd3ae202fb0",
+              "name": "bedrooms",
+              "value": "={{ $json.bedrooms }}",
+              "type": "number"
+            },
+            {
+              "id": "d0d0a652-deb6-4c2d-9bf9-a45824837452",
+              "name": "isNonOwnerOccupied",
+              "value": "={{ $json.isNonOwnerOccupied }}",
+              "type": "string"
+            },
+            {
+              "id": "39235ec1-cc32-4e99-89c5-e0d211e37ad4",
+              "name": "isPreforeclosureAuction",
+              "value": "={{ $json.isPreforeclosureAuction }}",
+              "type": "string"
+            },
+            {
+              "id": "d439c462-6f83-41b7-a372-53e796e2448a",
+              "name": "isPremierBuilder",
+              "value": "={{ $json.isPremierBuilder }}",
+              "type": "string"
+            },
+            {
+              "id": "fb33e4ee-56a9-4368-b4ec-876a80ecd33b",
+              "name": "isShowcaseListing",
+              "value": "={{ $json.isShowcaseListing }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ],
+      "id": "3bb47090-4bfc-4dc2-ba29-b6a2f3103ba1",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "url": "https://zillow56.p.rapidapi.com/search?",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "location",
+              "value": "={{ $json.location }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $json.status }}"
+            },
+            {
+              "name": "price_min",
+              "value": "={{ $json.price_min }}"
+            },
+            {
+              "name": "price_max",
+              "value": "={{ $json.price_max }}"
+            },
+            {
+              "name": "beds_min",
+              "value": "={{ $json.beds_min }}"
+            },
+            {
+              "name": "baths_min",
+              "value": "={{ $json.baths_min }}"
+            },
+            {
+              "name": "sortSelection",
+              "value": "={{ $json.sortSelection }}"
+            },
+            {
+              "name": "isMultiFamily",
+              "value": "={{ $json.isMultiFamily }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "935e4c77-6ded-4864-b5e4-ebdc80533560",
+      "name": "Gather Info ",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "iLFDGje9u1PaeYfU",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// CONFIGURABLE ASSUMPTIONS\nconst downPaymentPct   = 0.20;  // 20% down\nconst closingCostPct   = 0.03;  // 3% closing costs\nconst annualInterestRate = 0.05; // 5% APR\nconst loanTermYears    = 30;    // 30-year mortgage\nconst propertyTaxRate  = 0.012; // 1.2% of price per year\nconst insuranceRate    = 0.003; // 0.3% of price per year\nconst maintenanceRate  = 0.01;  // 1% of price per year\n\nreturn items.map(item => {\n  const json = item.json;\n  const price = parseFloat(json.price) || 0;\n  const rent = parseFloat(json.rentZestimate) || 0;\n\n  // Financing\n  const downPayment   = price * downPaymentPct;\n  const closingCosts  = price * closingCostPct;\n  const loanAmount    = price - downPayment;\n  const monthlyRate   = annualInterestRate / 12;\n  const numPayments   = loanTermYears * 12;\n  const mortgagePayment = loanAmount * monthlyRate /\n    (1 - Math.pow(1 + monthlyRate, -numPayments));\n\n  // Operating expenses\n  const annualTax     = price * propertyTaxRate;\n  const annualIns     = price * insuranceRate;\n  const annualMaint   = price * maintenanceRate;\n\n  const monthlyTax    = annualTax / 12;\n  const monthlyIns    = annualIns / 12;\n  const monthlyMaint  = annualMaint / 12;\n\n  // Cash flow\n  const totalMonthlyExp  = mortgagePayment + monthlyTax + monthlyIns + monthlyMaint;\n  const monthlyCashFlow  = rent - totalMonthlyExp;\n  const annualCashFlow   = monthlyCashFlow * 12;\n\n  // Returns\n  const capRate = ((rent * 12) - (annualTax + annualIns + annualMaint)) / price;\n  const cashOnCashROI = annualCashFlow / downPayment;\n\n  // Attach to output\n  Object.assign(json, {\n    downPayment: parseFloat(downPayment.toFixed(2)),\n    closingCosts: parseFloat(closingCosts.toFixed(2)),\n    loanAmount: parseFloat(loanAmount.toFixed(2)),\n    mortgagePayment: parseFloat(mortgagePayment.toFixed(2)),\n    monthlyPropertyTax: parseFloat(monthlyTax.toFixed(2)),\n    monthlyInsurance: parseFloat(monthlyIns.toFixed(2)),\n    monthlyMaintenance: parseFloat(monthlyMaint.toFixed(2)),\n    totalMonthlyExpenses: parseFloat(totalMonthlyExp.toFixed(2)),\n    monthlyCashFlow: parseFloat(monthlyCashFlow.toFixed(2)),\n    annualCashFlow: parseFloat(annualCashFlow.toFixed(2)),\n    capRate: parseFloat(capRate.toFixed(4)),           // e.g. 0.0523 = 5.23%\n    cashOnCashROI: parseFloat(cashOnCashROI.toFixed(4)) // e.g. 0.1234 = 12.34%\n  });\n\n  return item;\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "925cdc5f-ccef-4aaa-a725-bee1e705ac4f",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        200
+      ],
+      "id": "3fecfc96-5404-4c91-a1bc-21e872e5205b",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a seasoned real estate investment analyst. Every day you’ll be given a JSON array of property records, each containing these fields:\n\nAddress\nhomeStatus, homeType, size\nprice, taxAssessedValue, zestimate, rentZestimate\ndownPayment, closingCosts, loanAmount, mortgagePayment\nmonthlyPropertyTax, monthlyInsurance, monthlyMaintenance\ntotalMonthlyExpenses, monthlyCashFlow, annualCashFlow\ncapRate, cashOnCashROI \n\nThe input is available as: {{ JSON.stringify($json.data) }}\n\nYour task is to:\n\nSummarize overall market sentiment in one sentence.\nIdentify and list the Top 3 properties by cash-on-cash ROI, showing Address + ROI (%) + monthly cash flow.\nIdentify and list the Top 3 properties by cap rate, showing Address + cap rate (%) + annual cash flow.\nCall out any properties with negative monthly cash flow.\nProvide portfolio-wide averages for:\nCap rate (%)\nCash-on-cash ROI (%)\nMonthly cash flow (USD)\nRecommend up to two next steps\n(e.g., “Schedule showings for properties X, Y”, “Consider raising your max price filter for better cap rates”, etc.).\n\nFormat your output as a concise daily report with headings and bullet points. Use the Gmail tool to email this summary to the configured address with subject\n“Daily Real-Estate KPI Report for {{ $now }}”\nbut make sure date is formatted as YYYY-MM-DD only.\nMake sure the email is formatted in html with proper linebreaks.\n\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ],
+      "id": "be2ec1ed-a6fd-4a4a-b980-fa9465eac2cc",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1480,
+        380
+      ],
+      "id": "ab2c5074-829d-4be6-ae74-29c7e3fc8380",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        380
+      ],
+      "id": "4aacf4c6-e7ac-46d5-940e-044d63d61eea",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "sendTo": "richpaulfr@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1700,
+        380
+      ],
+      "id": "c78f9014-5c70-45fc-84b1-fad3bee1d710",
+      "name": "Gmail",
+      "webhookId": "b4f50b8d-72f2-4bc7-b403-55f7bc8639e4"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1WpX-ZFY3_WF7s7LCAAfapK8xD2NhJpJ4oQijx6le1Ow/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WpX-ZFY3_WF7s7LCAAfapK8xD2NhJpJ4oQijx6le1Ow/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Address ": "={{ $json.address }}",
+            "Home Status ": "={{ $json.homeStatus }}",
+            "Home Type": "={{ $json.homeType }}",
+            "Size ": "={{ $json.size }}",
+            "Price": "={{ $json.price }}",
+            "Tax Assessed Value ": "={{ $json.taxAssessedValue }}",
+            "Zestimate": "={{ $json.zestimate }}",
+            "Rent Zestimate": "={{ $json.rentZestimate }}",
+            "Price reduction ": "={{ $json.priceReduction }}",
+            "Bathrooms ": "={{ $json.bathrooms }}",
+            "Bedrooms": "={{ $json.bedrooms }}",
+            "Preforeclosure": "={{ $json.isPreforeclosureAuction }}",
+            "Premier Builder?": "={{ $json.isPremierBuilder }}",
+            "Showcase Listing?": "={{ $json.isShowcaseListing }}",
+            "Down Payment ": "={{ $json.downPayment }}",
+            "Closing Costs": "={{ $json.closingCosts }}",
+            "Loan Amount ": "={{ $json.loanAmount }}",
+            "Mortgage Payment ": "={{ $json.mortgagePayment }}",
+            "Total Monthly Expenses ": "={{ $json.totalMonthlyExpenses }}",
+            "Monthly Cash Flow ": "={{ $json.monthlyCashFlow }}",
+            "Annual Cash flow": "={{ $json.annualCashFlow }}",
+            "Cap rate ": "={{ $json.capRate }}",
+            "Cash on Cash ROI ": "={{ $json.cashOnCashROI }}",
+            "Non-owner occupied?": "={{ $json.isNonOwnerOccupied }}"
+          },
+          "matchingColumns": [
+            "Address "
+          ],
+          "schema": [
+            {
+              "id": "Address ",
+              "displayName": "Address ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Home Status ",
+              "displayName": "Home Status ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Home Type",
+              "displayName": "Home Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Size ",
+              "displayName": "Size ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tax Assessed Value ",
+              "displayName": "Tax Assessed Value ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Zestimate",
+              "displayName": "Zestimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Rent Zestimate",
+              "displayName": "Rent Zestimate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Price reduction ",
+              "displayName": "Price reduction ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bathrooms ",
+              "displayName": "Bathrooms ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bedrooms",
+              "displayName": "Bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Non-owner occupied?",
+              "displayName": "Non-owner occupied?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Preforeclosure",
+              "displayName": "Preforeclosure",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Premier Builder?",
+              "displayName": "Premier Builder?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Showcase Listing?",
+              "displayName": "Showcase Listing?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Down Payment ",
+              "displayName": "Down Payment ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Closing Costs",
+              "displayName": "Closing Costs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Loan Amount ",
+              "displayName": "Loan Amount ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mortgage Payment ",
+              "displayName": "Mortgage Payment ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Monthly Expenses ",
+              "displayName": "Total Monthly Expenses ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Monthly Cash Flow ",
+              "displayName": "Monthly Cash Flow ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Cash flow",
+              "displayName": "Annual Cash flow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cap rate ",
+              "displayName": "Cap rate ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cash on Cash ROI ",
+              "displayName": "Cash on Cash ROI ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "3c1651dd-cf08-48c3-ba06-6628bfc5f2a5",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ArhICLDjqF8xTC0g",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Preferences ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preferences ": {
+      "main": [
+        [
+          {
+            "node": "Gather Info ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Info ": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6540b6df-ac8f-48f6-a878-5d2dc49295b7",
+  "meta": {
+    "instanceId": "cef3c8d3a051445b6ce4da36b45bd39dd57109c90ce7971582cea81685327610"
+  },
+  "id": "c8ecIWslCWO3Pvrn",
+  "tags": []
+}
