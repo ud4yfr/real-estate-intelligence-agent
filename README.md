@@ -91,5 +91,11 @@ The workflow produces:
 - Logged Google Sheets entries  
 - Automated Gmail report
 
+---
+
+## ❓ Why I Built This
+To automate property analysis so users don’t have to manually compare ROI, Cap Rate, and cash-flow across multiple listings.
+
+
 
 
